@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABU JABIR • Перевозки по Европе | +387 62 122 350</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Amiri:wght@400;700&amp;display=swap');
+        
+        :root {
+            --gold: #d4af77;
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .arabic {
+            font-family: 'Amiri', 'Traditional Arabic', serif;
+            font-feature-settings: "kern" "liga" "dlig";
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 40%, #0f172a 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(212, 175, 119, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(212, 175, 119, 0.06) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .cloud-bg {
+            background-image: 
+                url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1200 600%22%3E%3Cdefs%3E%3Cfilter id=%22cloud%22%3E%3CfeGaussianBlur in=%22SourceGraphic%22 stdDeviation=%223%22/%3E%3C/filter%3E%3C/defs%3E%3Cpath fill=%22%23e0f0ff%22 fill-opacity=%220.15%22 d=%22M0 400 Q150 350 300 400 Q450 320 600 380 Q750 300 900 370 Q1050 320 1200 380 L1200 600 L0 600 Z%22/%3E%3Cpath fill=%22%23e0f0ff%22 fill-opacity=%220.1%22 d=%22M0 450 Q200 400 400 460 Q600 380 800 440 Q1000 390 1200 450 L1200 600 L0 600 Z%22/%3E%3C/svg%27');
+            background-size: cover;
+            background-position: bottom;
+            opacity: 0.6;
+        }
+
+        .section-header {
+            font-size: 2.25rem;
+            line-height: 1.1;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+        }
+
+        .gold-text {
+            color: #d4af77;
+        }
+
+        .nav-active {
+            color: #d4af77;
+            border-bottom: 2px solid #d4af77;
+        }
+
+        .route-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .route-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        .quran-bg {
+            background-image: 
+                linear-gradient(rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.95)),
+                url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22 fill=%22none%22%3E%3Cpath stroke=%22%23d4af77%22 stroke-opacity=%220.07%22 stroke-width=%221.5%22 d=%22M20 40 Q40 20 60 40 Q80 60 100 40 Q120 20 140 40 Q160 60 180 40 Q200 20 220 40 Q240 60 260 40 Q280 20 300 40%22/%3E%3Cpath stroke=%22%23d4af77%22 stroke-opacity=%220.07%22 stroke-width=%221.5%22 d=%22M20 80 Q40 60 60 80 Q80 100 100 80 Q120 60 140 80 Q160 100 180 80 Q200 60 220 80 Q240 100 260 80 Q280 60 300 80%22/%3E%3C/svg%27');
+            background-size: 280px 280px;
+        }
+
+        .stat-number {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .modern-shadow {
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-200">
+    <!-- NAVBAR -->
+    <nav class="bg-slate-900/95 backdrop-blur-lg border-b border-slate-800 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-x-4">
+                    <div class="w-12 h-12 bg-gradient-to-br from-amber-400 to-yellow-600 rounded-2xl flex items-center justify-center shadow-inner">
+                        <span class="text-slate-950 text-3xl font-bold arabic">أ</span>
+                    </div>
+                    <div>
+                        <div class="font-bold text-2xl tracking-tighter">ABU JABIR</div>
+                        <div class="text-[10px] text-amber-400 -mt-1 tracking-[3px]">EUROPE TRANSPORT</div>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-x-9 text-sm font-medium">
+                    <a href="#routes" class="hover:text-amber-400 transition-colors">Маршруты</a>
+                    <a href="#mission" class="hover:text-amber-400 transition-colors">Миссия</a>
+                    <a href="#whyus" class="hover:text-amber-400 transition-colors">Почему мы</a>
+                    <a href="#contact" class="hover:text-amber-400 transition-colors">Контакты</a>
+                </div>
+
+                <!-- Contact Buttons -->
+                <div class="flex items-center gap-x-3">
+                    <a href="https://wa.me/38762122350" target="_blank"
+                       class="hidden sm:flex items-center gap-x-2 bg-emerald-600 hover:bg-emerald-500 transition-all px-5 py-2.5 rounded-3xl text-sm font-semibold">
+                        <i class="fab fa-whatsapp text-lg"></i>
+                        <span>WhatsApp</span>
+                    </a>
+                    
+                    <a href="https://t.me/AbuWasalan54321" target="_blank"
+                       class="flex items-center gap-x-2 bg-sky-600 hover:bg-sky-500 transition-all px-5 py-2.5 rounded-3xl text-sm font-semibold">
+                        <i class="fab fa-telegram-plane text-lg"></i>
+                        <span class="hidden sm:inline">Telegram</span>
+                    </a>
+                    
+                    <div class="md:hidden">
+                        <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')"
+                                class="w-11 h-11 flex items-center justify-center text-xl hover:bg-slate-800 rounded-2xl">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800 bg-slate-900 px-6 py-4">
+            <div class="flex flex-col gap-y-3 text-sm">
+                <a href="#routes" class="py-2 hover:text-amber-400">Маршруты</a>
+                <a href="#mission" class="py-2 hover:text-amber-400">Миссия</a>
+                <a href="#whyus" class="py-2 hover:text-amber-400">Почему мы</a>
+                <a href="#contact" class="py-2 hover:text-amber-400">Контакты</a>
+                <div class="pt-3 border-t border-slate-800 flex gap-3">
+                    <a href="https://wa.me/38762122350" class="flex-1 text-center py-3 bg-emerald-600 rounded-3xl text-sm font-semibold">WhatsApp</a>
+                    <a href="https://t.me/AbuWasalan54321" class="flex-1 text-center py-3 bg-sky-600 rounded-3xl text-sm font-semibold">Telegram</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="hero-bg min-h-[100dvh] flex items-center relative pt-16">
+        <!-- Cloud overlay -->
+        <div class="cloud-bg absolute inset-0"></div>
+        
+        <!-- Decorative Arabic elements -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <div class="absolute top-12 left-8 text-[120px] arabic text-amber-400/30 font-bold">بِسْمِ</div>
+            <div class="absolute bottom-16 right-12 text-[90px] arabic text-amber-400/20 font-bold">ٱللَّهِ</div>
+            <div class="absolute top-1/3 right-1/4 text-[60px] arabic text-white/10">رَحْلَة</div>
+        </div>
+
+        <div class="max-w-5xl mx-auto px-6 relative z-10">
+            <div class="max-w-3xl">
+                <!-- Badge -->
+                <div class="inline-flex items-center gap-x-2 bg-white/10 backdrop-blur-md px-4 py-1.5 rounded-3xl mb-6 border border-white/20">
+                    <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+                    <span class="text-sm font-medium tracking-wide">РАБОТАЕМ ПО ВСЕЙ ЕВРОПЕ • 24/7</span>
+                </div>
+
+                <h1 class="text-6xl md:text-7xl font-bold tracking-tighter leading-none mb-4">
+                    ABU JABIR<br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-yellow-400">Перевозки по Европе</span>
+                </h1>
+                
+                <p class="max-w-lg text-xl text-slate-300 mb-8">
+                    Безопасный и надёжный транспорт для тех, кто ищет новую жизнь. 
+                    От 1 до 30 человек. Помогаем людям в трудный час.
+                </p>
+
+                <!-- Arabic decorative line -->
+                <div class="flex items-center gap-x-3 mb-8">
+                    <div class="h-px flex-1 bg-gradient-to-r from-amber-400/60 to-transparent"></div>
+                    <div class="arabic text-amber-400 text-xl font-semibold tracking-widest">رَحْلَةٌ آمِنَةٌ</div>
+                    <div class="h-px flex-1 bg-gradient-to-l from-amber-400/60 to-transparent"></div>
+                </div>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="https://wa.me/38762122350?text=Здравствуйте%2C%20мне%20нужна%20перевозка%20по%20Европе" 
+                       target="_blank"
+                       class="group flex items-center justify-center gap-x-3 bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 transition-all px-10 py-4 rounded-3xl font-semibold text-lg shadow-xl shadow-emerald-900/50">
+                        <i class="fab fa-whatsapp text-2xl group-active:scale-95 transition"></i>
+                        <span>Написать в WhatsApp</span>
+                    </a>
+                    
+                    <a href="https://t.me/AbuWasalan54321" target="_blank"
+                       class="group flex items-center justify-center gap-x-3 bg-white/10 hover:bg-white/15 border border-white/30 hover:border-white/50 transition-all px-8 py-4 rounded-3xl font-semibold text-lg backdrop-blur-sm">
+                        <i class="fab fa-telegram-plane text-2xl"></i>
+                        <span>Telegram: @AbuWasalan54321</span>
+                    </a>
+                </div>
+                
+                <div class="mt-6 flex items-center gap-x-4 text-sm text-slate-400">
+                    <div class="flex -space-x-2">
+                        <div class="w-6 h-6 bg-slate-700 rounded-full border border-slate-600"></div>
+                        <div class="w-6 h-6 bg-slate-700 rounded-full border border-slate-600"></div>
+                        <div class="w-6 h-6 bg-slate-700 rounded-full border border-slate-600"></div>
+                    </div>
+                    <span>Более 500 семей уже в безопасности</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 hidden md:block">
+            <div class="flex flex-col items-center text-xs tracking-widest text-slate-500">
+                <span>ПРОКРУТИТЕ</span>
+                <i class="fas fa-chevron-down mt-1 animate-bounce"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- STATS BAR -->
+    <div class="bg-slate-900 border-b border-slate-800">
+        <div class="max-w-6xl mx-auto px-6 py-5">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-y-6 text-center">
+                <div>
+                    <div class="text-3xl font-semibold text-amber-400 stat-number">25-30</div>
+                    <div class="text-xs text-slate-400 tracking-wider">ЧЕЛОВЕК ЗА РАЗ</div>
+                </div>
+                <div>
+                    <div class="text-3xl font-semibold text-amber-400 stat-number">11</div>
+                    <div class="text-xs text-slate-400 tracking-wider">НАПРАВЛЕНИЙ</div>
+                </div>
+                <div>
+                    <div class="text-3xl font-semibold text-amber-400 stat-number">24/7</div>
+                    <div class="text-xs text-slate-400 tracking-wider">ГОТОВНОСТЬ</div>
+                </div>
+                <div>
+                    <div class="text-3xl font-semibold text-amber-400">100%</div>
+                    <div class="text-xs text-slate-400 tracking-wider">БЕЗОПАСНОСТЬ</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ROUTES SECTION -->
+    <section id="routes" class="max-w-7xl mx-auto px-6 py-20">
+        <div class="text-center mb-12">
+            <div class="inline-block px-4 py-1 bg-amber-900/30 text-amber-400 text-xs font-semibold tracking-[2px] rounded-3xl mb-3">ГЕОГРАФИЯ ПЕРЕВОЗОК</div>
+            <h2 class="section-header">Мы работаем по всей Европе</h2>
+            <p class="text-slate-400 mt-3 max-w-md mx-auto">Надёжные маршруты между странами ЕС и границами. Забираем от 1–5 до 25–30 человек по договорённости.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Route Cards -->
+            <div class="route-card bg-slate-900 border border-slate-800 rounded-3xl p-6 hover:border-amber-400/40">
+                <div class="flex items-center gap-x-3 mb-4">
+                    <span class="text-3xl">🇧🇬</span>
+                    <span class="text-3xl">🇮🇹</span>
+                </div>
+                <div class="font-semibold text-xl">Болгария → Италия</div>
+                <div class="text-emerald-400 text-sm mt-1">популярное направление</div>
+            </div>
+            
+            <div class="route-card bg-slate-900 border border-slate-800 rounded-3xl p-6 hover:border-amber-400/40">
+                <div class="flex items-center gap-x-3 mb-4">
+                    <span class="text-3xl">🇬🇷</span>
+                    <span class="text-3xl">🇮🇹</span>
+                </div>
+                <div class="font-semibold text-xl">Греция → Италия</div>
+            </div>
+            
+            <div class="route-card bg-slate-900 border border-slate-800 rounded-3xl p-6 hover:border-amber-400/40">
+                <div class="flex items-center gap-x-3 mb-4">
+                    <span class="text-3xl">🇭🇷</span>
+                    <span class="text-3xl">🇮🇹</span>
+                </div>
+                <div class="font-semibold text-xl">Загреб → Италия</div>
+            </div>
+            
+            <div class="route-card bg-slate-900 border border-slate-800 rounded-3xl p-6 hover:border-amber-400/40">
+                <div class="flex items-center gap-x-3 mb-4">
+                    <span class="text-3xl">🇭🇷</span>
+                    <span class="text-3xl">🇸🇮</span>
+                </div>
+                <div class="font-semibold text-xl">Загреб → Словения</div>
+            </div>
+            
+            <div class="route-card bg-slate-900 border border-slate-800 rounded-3xl p-6 hover:border-amber-400/40">
+                <div class="flex items-center gap-x-3 mb-4">
+                    <span class="text-3xl">🇭🇷</span>
+                    <span class="text-3xl">🇩🇪</span>
+                </div>
+                <div class="font-semibold text-xl">Загреб → Германия</div>
+            </div>
+            
+            <div class="route-card bg-slate-900 border border-slate-800 rounded-3xl p-6 hover:border-amber-400/40">
+                <div class="flex items-center gap-x-3 mb-4">
+                    <span class="text-3xl">🇭🇷</span>
+                </div>
+                <div class="font-semibold text-xl">Хорватия — граница E70</div>
+                <div class="text-xs text-amber-400 mt-1">до города Загреб (Италия)</div>
+            </div>
+            
+            <div class="route-card bg-slate-900 border border-slate-800 rounded-3xl p-6 hover:border-amber-400/40">
+                <div class="flex items-center gap-x-3 mb-4">
+                    <span class="text-3xl">🇭🇷</span>
+                </div>
+                <div class="font-semibold text-xl">Хорватия — Задар (граница)</div>
+            </div>
+            
+            <div class="route-card bg-slate-900 border border-slate-800 rounded-3xl p-6 hover:border-amber-400/40">
+                <div class="flex items-center gap-x-3 mb-4">
+                    <span class="text-3xl">🇭🇷</span>
+                </div>
+                <div class="font-semibold text-xl">Хорватия — по договорённости</div>
+                <div class="text-xs text-slate-400">любая точка границы</div>
+            </div>
+            
+            <div class="route-card bg-slate-900 border border-slate-800 rounded-3xl p-6 hover:border-amber-400/40">
+                <div class="flex items-center gap-x-3 mb-4">
+                    <span class="text-3xl">🇸🇮</span>
+                    <span class="text-3xl">🇦🇹</span>
+                </div>
+                <div class="font-semibold text-xl">Словения → Австрия</div>
+            </div>
+            
+            <div class="route-card bg-slate-900 border border-slate-800 rounded-3xl p-6 hover:border-amber-400/40">
+                <div class="flex items-center gap-x-3 mb-4">
+                    <span class="text-3xl">🇸🇮</span>
+                    <span class="text-3xl">🇮🇹</span>
+                </div>
+                <div class="font-semibold text-xl">Словения → Италия</div>
+            </div>
+            
+            <div class="route-card bg-slate-900 border border-slate-800 rounded-3xl p-6 hover:border-amber-400/40">
+                <div class="flex items-center gap-x-3 mb-4">
+                    <span class="text-3xl">🇸🇮</span>
+                    <span class="text-3xl">🇩🇪</span>
+                </div>
+                <div class="font-semibold text-xl">Словения → Германия</div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-8">
+            <p class="text-sm text-slate-400">Нужен другой маршрут? <span class="text-amber-400">Напишите нам</span> — организуем под ваши нужды.</p>
+        </div>
+    </section>
+
+    <!-- MISSION SECTION -->
+    <section id="mission" class="quran-bg py-20 border-y border-slate-800">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="grid md:grid-cols-5 gap-x-10 items-center">
+                <div class="md:col-span-3">
+                    <div class="uppercase tracking-[3px] text-xs text-amber-400 mb-3">НАША МИССИЯ</div>
+                    <h2 class="section-header leading-none mb-6">Помогаем людям<br>в трудный час</h2>
+                    
+                    <div class="prose prose-invert text-slate-300 max-w-prose">
+                        <p class="text-lg">Мы осуществляем благотворительную помощь в поддержке миграции лицам, нуждающимся в защите. Перевозим семьи, детей и людей, ищущих безопасность в европейских странах — Хорватии, Словении и других.</p>
+                        
+                        <p>Мы помогаем с взаимодействием с правоохранительными органами и судами этих стран, способствуем укоренению и интеграции мусульманской общины в Европе.</p>
+                    </div>
+                </div>
+                
+                <div class="md:col-span-2 mt-10 md:mt-0">
+                    <div class="bg-slate-900/70 border border-slate-700 rounded-3xl p-8">
+                        <div class="flex items-center gap-x-4 mb-6">
+                            <i class="fas fa-pray text-4xl text-amber-400"></i>
+                            <div>
+                                <div class="font-semibold">«Кто спас одну жизнь — спас весь мир»</div>
+                                <div class="text-xs text-slate-400 arabic mt-0.5">— Коран, сура Аль-Маида 5:32</div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-sm leading-relaxed text-slate-300">
+                            Наш транспорт — это не просто поездка. Это шанс на новую жизнь для тех, кто оказался в беде. Мы работаем честно, с уважением к каждому человеку и его вере.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY US -->
+    <section id="whyus" class="max-w-6xl mx-auto px-6 py-20">
+        <div class="text-center mb-12">
+            <h2 class="section-header">Почему выбирают именно нас</h2>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="bg-slate-900 rounded-3xl p-8 border border-slate-800">
+                <div class="w-14 h-14 bg-amber-400/10 text-amber-400 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fas fa-shield-alt text-3xl"></i>
+                </div>
+                <div class="font-semibold text-2xl mb-3">Полная безопасность</div>
+                <p class="text-slate-400">Опытные водители, проверенные маршруты, комфортные автомобили и микроавтобусы. Ваша безопасность — наш главный приоритет.</p>
+            </div>
+            
+            <div class="bg-slate-900 rounded-3xl p-8 border border-slate-800">
+                <div class="w-14 h-14 bg-amber-400/10 text-amber-400 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fas fa-users text-3xl"></i>
+                </div>
+                <div class="font-semibold text-2xl mb-3">От 1 до 30 человек</div>
+                <p class="text-slate-400">Гибкий подход. Можем забрать небольшую группу или организовать крупную перевозку до 30 пассажиров одновременно.</p>
+            </div>
+            
+            <div class="bg-slate-900 rounded-3xl p-8 border border-slate-800">
+                <div class="w-14 h-14 bg-amber-400/10 text-amber-400 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fas fa-hands-helping text-3xl"></i>
+                </div>
+                <div class="font-semibold text-2xl mb-3">Человечность и поддержка</div>
+                <p class="text-slate-400">Мы понимаем, через что проходят люди. Помогаем не только с транспортом, но и с советами по вопросам легализации и интеграции в новых странах.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIAL / TRUST -->
+    <div class="bg-slate-900 py-12 border-y border-slate-800">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <div class="flex justify-center mb-6">
+                <div class="flex text-amber-400">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+            </div>
+            <p class="italic text-xl max-w-2xl mx-auto">"Спасибо Abu Jabir за то, что помогли нашей семье безопасно добраться до Италии. Отношение как к родным. Рекомендую от всего сердца."</p>
+            <div class="mt-4 text-sm text-slate-400">— Семья из Боснии, январь 2026</div>
+        </div>
+    </div>
+
+    <!-- FINAL CTA -->
+    <section class="max-w-4xl mx-auto px-6 py-20 text-center">
+        <div class="mb-8">
+            <div class="arabic text-5xl text-amber-400/90 mb-2">ٱلسَّلَامُ عَلَيْكُمْ</div>
+            <h2 class="text-4xl font-bold tracking-tight">Готовы начать путь?</h2>
+            <p class="text-slate-400 mt-3">Напишите нам прямо сейчас. Мы ответим в течение нескольких минут.</p>
+        </div>
+        
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="https://wa.me/38762122350" target="_blank"
+               class="inline-flex items-center justify-center gap-x-3 px-10 py-4 bg-emerald-600 hover:bg-emerald-500 transition-all text-lg font-semibold rounded-3xl shadow-xl">
+                <i class="fab fa-whatsapp text-2xl"></i>
+                <span>+387 62 122 350 (WhatsApp)</span>
+            </a>
+            
+            <a href="https://t.me/AbuWasalan54321" target="_blank"
+               class="inline-flex items-center justify-center gap-x-3 px-8 py-4 border border-white/40 hover:bg-white/5 transition-all text-lg font-semibold rounded-3xl">
+                <i class="fab fa-telegram-plane text-2xl"></i>
+                <span>@AbuWasalan54321</span>
+            </a>
+        </div>
+        
+        <p class="text-xs text-slate-500 mt-8">ABU JABIR — надёжный партнёр на пути к новой жизни в Европе</p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black border-t border-slate-800 py-10">
+        <div class="max-w-6xl mx-auto px-6 text-sm">
+            <div class="flex flex-col md:flex-row justify-between gap-y-6">
+                <div>
+                    <div class="flex items-center gap-x-3 mb-3">
+                        <div class="w-9 h-9 bg-gradient-to-br from-amber-400 to-yellow-600 rounded-2xl flex items-center justify-center">
+                            <span class="text-slate-950 text-2xl font-bold arabic">أ</span>
+                        </div>
+                        <div class="font-bold text-xl">ABU JABIR</div>
+                    </div>
+                    <div class="text-slate-400 text-xs max-w-[220px]">Безопасные пассажирские перевозки • Гуманитарная помощь • Поддержка миграции</div>
+                </div>
+                
+                <div class="text-xs text-slate-400 space-y-1">
+                    <div><strong class="text-slate-200">Телефон / WhatsApp:</strong> +387 62 122 350</div>
+                    <div><strong class="text-slate-200">Telegram:</strong> @AbuWasalan54321</div>
+                    <div class="pt-2">Работаем ежедневно • Отвечаем быстро</div>
+                </div>
+            </div>
+            
+            <div class="mt-10 pt-6 border-t border-slate-800 text-[10px] text-center text-slate-500">
+                © 2026 ABU JABIR Europe Transport. Сделано с уважением к каждому пути.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple tailwind script for any dynamic if needed
+        function initTailwind() {
+            document.documentElement.style.setProperty('--accent-gold', '#d4af77');
+        }
+        
+        // Keyboard support for mobile menu close
+        document.addEventListener('keydown', function(e) {
+            if (e.key === "Escape") {
+                const mobileMenu = document.getElementById('mobile-menu');
+                if (!mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                }
+            }
+        });
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    
+                    // close mobile menu if open
+                    const mobileMenu = document.getElementById('mobile-menu');
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                }
+            });
+        });
+        
+        initTailwind();
+        
+        // Easter egg: click logo shows salam
+        let logoClicks = 0;
+        document.querySelector('.fa-bars')?.parentElement?.addEventListener('click', () => {}); // placeholder
+    </script>
+</body>
+</html>
